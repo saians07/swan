@@ -1,6 +1,6 @@
 use dioxus::prelude::*;
 
-use crate::{app::icon::Icon, assets::ICON_PANEL};
+use crate::{app::icon::Icon, assets::ICON_THEME};
 
 #[component]
 pub(crate) fn ThemeTogler() -> Element {
@@ -37,7 +37,7 @@ pub(crate) fn ThemeTogler() -> Element {
                      localStorage.setItem('theme', {next} ? 'dark' : 'light');"
                 ));
             },
-            Icon { path: ICON_PANEL, class: "size-[26px] shrink-0" }
+            Icon { path: ICON_THEME, class: "size-[26px] shrink-0" }
             // span { class: if collapsed { "sr-only" } else { "truncate" }, "{label}" }
         }
     }
