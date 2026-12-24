@@ -7,3 +7,8 @@ pub(crate) async fn check_health(input: String) -> Result<String, ServerFnError>
         _ => Ok(input),
     }
 }
+
+#[get("/api/health")]
+pub(crate) async fn check_health_get() -> Result<String, ServerFnError> {
+    Ok(String::from("Server is healthy"))
+}
