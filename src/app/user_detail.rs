@@ -11,13 +11,13 @@ pub(crate) fn UserDetail(id: i32) -> Element {
 
             Link {
                 to: Route::UserDetail { id: id - 1 },
-                class: "text-air",
+                class: "text-water",
                 "Previous User"
             }
             span { " <---------> " }
             Link {
                 to: Route::UserDetail { id: id + 1 },
-                class: "text-air",
+                class: "text-water",
                 "Next User"
             }
         }

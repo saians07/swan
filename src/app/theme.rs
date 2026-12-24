@@ -26,8 +26,8 @@ pub(crate) fn ThemeTogler(collapsed: bool) -> Element {
 
     rsx! {
         button {
-            class: if collapsed { "flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-lg hover:bg-tinta/10" }
-                else { "flex h-12 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-lg px-3.5 text-lg font-medium hover:bg-tinta/10" },
+            class: if collapsed { "flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-lg hover:bg-ink/10" }
+                else { "flex h-12 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-lg px-3.5 text-lg font-medium hover:bg-ink/10" },
             r#type: "button",
             title: label,
             onclick: move |_| {

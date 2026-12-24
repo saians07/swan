@@ -11,6 +11,7 @@ pub fn ServerStatus() -> Element {
             id: "server_status",
             h4 { "Server Status" }
             input {
+                class: "rounded-lg border border-line-strong px-4 placeholder:text-ink-muted",
                 placeholder: "Type here to check server ...",
                 oninput: move |event| async move {
                     let data = check_health(event.value()).await.unwrap();

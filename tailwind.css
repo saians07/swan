@@ -1,1 +1,48 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Color tokens from .llm/Design Guideline.md. These are the light theme values. */
+@theme {
+    --color-feather: #ffffff;
+    --color-feather-shade: #f1f4fb;
+    --color-line: #d9dfee;
+    --color-line-strong: #76809f;
+    --color-ink: #12205e;
+    --color-on-ink: #ffffff;
+    --color-ink-muted: #505a7c;
+    --color-beak: #ff8a1f;
+    --color-on-beak: #12205e;
+    --color-water: #0b63a8;
+    --color-water-light: #dcf0fb;
+    --color-ebb: #a3214a;
+    --color-ebb-light: #fbe4ea;
+    --color-wing-blue: #1c8fe3;
+    --color-wing-teal: #19bfd3;
+}
+
+/* Dark theme: same token names, overridden values. */
+.dark {
+    color-scheme: dark;
+    --color-feather: #0a1238;
+    --color-feather-shade: #16204f;
+    --color-line: #2b376c;
+    --color-line-strong: #7e8abb;
+    --color-ink: #f6f8ff;
+    --color-on-ink: #0a1238;
+    --color-ink-muted: #b4bee2;
+    --color-beak: #ff9a3d;
+    --color-on-beak: #0a1238;
+    --color-water: #6cc5ff;
+    --color-water-light: #12406e;
+    --color-ebb: #ff9db6;
+    --color-ebb-light: #57203f;
+    --color-wing-blue: #4db5ff;
+    --color-wing-teal: #3fe0e8;
+}
+
+@layer base {
+    :focus-visible {
+        outline: 2px solid var(--color-ink);
+        outline-offset: 2px;
+    }
+}

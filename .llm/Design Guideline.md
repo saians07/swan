@@ -39,21 +39,21 @@ File logo ada di `assets/logo/` di project ini.
 
 | Token | Terang | Gelap | Pakai untuk |
 | --- | --- | --- | --- |
-| `bulu` | `#ffffff` | `#0a1238` | Putih badan angsa. Warna dasar dan latar semua layar. Paling sedikit tiga perempat dari setiap layar. |
-| `bulu-teduh` | `#f1f4fb` | `#16204f` | Bayangan bulu. Menu samping, baris terpilih, latar pesan bot. |
-| `garis` | `#d9dfee` | `#2b376c` | Garis pemisah tabel dan bagian. Hiasan saja, jangan jadi satu-satunya batas tombol. |
-| `garis-kuat` | `#76809f` | `#7e8abb` | Tepi kolom isian dan tombol sekunder. Kontras 3:1 atau lebih di bulu dan bulu-teduh. |
-| `tinta` | `#12205e` | `#f6f8ff` | Biru tua garis tepi angsa dan tulisan SWAN di logo. Teks utama, tombol utama, menu aktif, cincin fokus. |
-| `di-tinta` | `#ffffff` | `#0a1238` | Teks dan ikon di atas isian tinta. |
-| `teks-kedua` | `#505a7c` | `#b4bee2` | Keterangan, tanggal, judul kolom. Lolos 4.5:1 di bulu dan bulu-teduh. |
-| `paruh` | `#ff8a1f` | `#ff9a3d` | Oranye paruh dari logo. Di layar hanya untuk Halt dan Flatten. Kontrasnya di bulu hanya 2.4:1, jadi tombolnya selalu punya tepi tinta dan warna ini tidak dipakai untuk teks. |
-| `di-paruh` | `#12205e` | `#0a1238` | Teks di atas isian paruh. Selalu biru tua, juga di tema gelap. |
-| `air` | `#0b63a8` | `#6cc5ff` | Biru riak air di logo, digelapkan supaya terbaca sebagai teks. Angka naik, garis grafik, tautan, dan status aktif. Selalu disertai tanda naik atau kata. |
-| `air-muda` | `#dcf0fb` | `#12406e` | Cahaya air di bawah angsa. Isi di bawah garis grafik dan latar pesan berhasil. |
-| `surut` | `#a3214a` | `#ff9db6` | Angka turun, order gagal, dan pesan kesalahan. Selalu disertai tanda turun atau kata. |
-| `surut-muda` | `#fbe4ea` | `#57203f` | Latar pesan kesalahan dan baris CSV yang bermasalah. |
-| `sayap-biru` | `#1c8fe3` | `#4db5ff` | Sayap bawah di logo. Hanya untuk bagian kedua di grafik komposisi. Jangan dipakai untuk teks. |
-| `sayap-toska` | `#19bfd3` | `#3fe0e8` | Sayap atas di logo. Hanya untuk bagian ketiga di grafik komposisi. Jangan dipakai untuk teks. |
+| `feather` | `#ffffff` | `#0a1238` | Putih badan angsa. Warna dasar dan latar semua layar. Paling sedikit tiga perempat dari setiap layar. |
+| `feather-shade` | `#f1f4fb` | `#16204f` | Bayangan bulu. Menu samping, baris terpilih, latar pesan bot. |
+| `line` | `#d9dfee` | `#2b376c` | Garis pemisah tabel dan bagian. Hiasan saja, jangan jadi satu-satunya batas tombol. |
+| `line-strong` | `#76809f` | `#7e8abb` | Tepi kolom isian dan tombol sekunder. Kontras 3:1 atau lebih di `feather` dan `feather-shade`. |
+| `ink` | `#12205e` | `#f6f8ff` | Biru tua garis tepi angsa dan tulisan SWAN di logo. Teks utama, tombol utama, menu aktif, cincin fokus. |
+| `on-ink` | `#ffffff` | `#0a1238` | Teks dan ikon di atas isian `ink`. |
+| `ink-muted` | `#505a7c` | `#b4bee2` | Keterangan, tanggal, judul kolom. Lolos 4.5:1 di `feather` dan `feather-shade`. |
+| `beak` | `#ff8a1f` | `#ff9a3d` | Oranye paruh dari logo. Di layar hanya untuk Halt dan Flatten. Kontrasnya di `feather` hanya 2.4:1, jadi tombolnya selalu punya tepi `ink` dan warna ini tidak dipakai untuk teks. |
+| `on-beak` | `#12205e` | `#0a1238` | Teks di atas isian `beak`. Selalu biru tua, juga di tema gelap. |
+| `water` | `#0b63a8` | `#6cc5ff` | Biru riak air di logo, digelapkan supaya terbaca sebagai teks. Angka naik, garis grafik, tautan, dan status aktif. Selalu disertai tanda naik atau kata. |
+| `water-light` | `#dcf0fb` | `#12406e` | Cahaya air di bawah angsa. Isi di bawah garis grafik dan latar pesan berhasil. |
+| `ebb` | `#a3214a` | `#ff9db6` | Angka turun, order gagal, dan pesan kesalahan. Selalu disertai tanda turun atau kata. |
+| `ebb-light` | `#fbe4ea` | `#57203f` | Latar pesan kesalahan dan baris CSV yang bermasalah. |
+| `wing-blue` | `#1c8fe3` | `#4db5ff` | Sayap bawah di logo. Hanya untuk bagian kedua di grafik komposisi. Jangan dipakai untuk teks. |
+| `wing-teal` | `#19bfd3` | `#3fe0e8` | Sayap atas di logo. Hanya untuk bagian ketiga di grafik komposisi. Jangan dipakai untuk teks. |
 
 ## Huruf
 
@@ -107,12 +107,12 @@ Menu selalu berisi empat pilihan: Portfolio, Trading, Keuangan, Pengaturan. Di w
 1. Pengguna menekan Halt atau Flatten di layar Trading.
 2. Lembar konfirmasi muncul: "Kirim Halt ke Garuda?", dengan pilihan untuk mengirim sinyal satunya juga, tombol oranye Kirim, dan Batal.
 3. Hasilnya salah satu dari:
-   - **Diterima:** latar `air-muda`, "Halt diterima Garuda", jam penerimaan, dan keterangan bahwa trading dilanjutkan dari Garuda.
-   - **Ditolak:** latar `surut-muda`, beserta alasan dari Garuda.
-   - **Belum terbukti diterima:** latar `surut-muda`, "Tidak ada balasan dalam 3 detik. Periksa Garuda langsung, karena sinyal mungkin sudah sampai.", dan tombol Kirim ulang.
+   - **Diterima:** latar `water-light`, "Halt diterima Garuda", jam penerimaan, dan keterangan bahwa trading dilanjutkan dari Garuda.
+   - **Ditolak:** latar `ebb-light`, beserta alasan dari Garuda.
+   - **Belum terbukti diterima:** latar `ebb-light`, "Tidak ada balasan dalam 3 detik. Periksa Garuda langsung, karena sinyal mungkin sudah sampai.", dan tombol Kirim ulang.
 4. Hasil tetap di layar sampai pengguna menutupnya. Keadaan belum terbukti tidak boleh ditulis "gagal".
 
-Di tema gelap, lembar konfirmasi memakai `bulu-teduh` dan layar di belakangnya digelapkan 60%.
+Di tema gelap, lembar konfirmasi memakai `feather-shade` dan layar di belakangnya digelapkan 60%.
 
 ## Bahasa di layar
 
