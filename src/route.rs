@@ -1,6 +1,6 @@
 use dioxus::prelude::*;
 
-use crate::app::index::Index;
+use crate::app::{index::Index, user_detail::UserDetail};
 
 #[derive(Debug, Clone, Routable, PartialEq)]
 #[rustfmt::skip]
@@ -8,6 +8,9 @@ pub enum Route {
     // #[layout()]
     #[route("/")]
     Index {},
+
+    #[route("/user/:id")]
+    UserDetail { id: i32 }
 }
 
 // #[derive(Debug, Clone, Routable, PartialEq)]
