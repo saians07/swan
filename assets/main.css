@@ -1,9 +1,9 @@
 /* App-wide styling */
 body {
-    background-color: #0f1116;
-    color: #ffffff;
+    background-color: var(--color-feather);
+    color: var(--color-ink);
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    margin: 20px;
+    margin: 0px;
 }
 
 #hero {
@@ -47,7 +47,7 @@ body {
     display: flex;
     flex-direction: row;
   }
-  
+
 #navbar a {
     color: #ffffff;
     margin-right: 20px;
@@ -64,7 +64,7 @@ body {
 #blog {
     margin-top: 50px;
   }
-  
+
 #blog a {
     color: #ffffff;
     margin-top: 50px;
