@@ -1,15 +1,8 @@
 use dioxus::prelude::*;
-use swan::assets::{FAVICON, HEADER_SVG, MAIN_CSS, TAILWIND_CSS};
-
-#[derive(Debug, Clone, Routable, PartialEq)]
-#[rustfmt::skip]
-enum Route {
-    #[layout(Navbar)]
-    #[route("/")]
-    Home {},
-    #[route("/blog/:id")]
-    Blog { id: i32 },
-}
+use swan::{
+    assets::{FAVICON, MAIN_CSS, TAILWIND_CSS},
+    route::Route,
+};
 
 fn main() {
     dioxus::launch(App);
@@ -24,32 +17,32 @@ fn App() -> Element {
     }
 }
 
-#[component]
-pub fn Hero() -> Element {
-    rsx! {
-        div {
-            id: "hero",
-            img { src: HEADER_SVG, id: "header" }
-            div { id: "links",
-                a { href: "https://dioxuslabs.com/learn/0.7/", "📚 Learn Dioxus" }
-                a { href: "https://dioxuslabs.com/awesome", "🚀 Awesome Dioxus" }
-                a { href: "https://github.com/dioxus-community/", "📡 Community Libraries" }
-                a { href: "https://github.com/DioxusLabs/sdk", "⚙️ Dioxus Development Kit" }
-                a { href: "https://marketplace.visualstudio.com/items?itemName=DioxusLabs.dioxus", "💫 VSCode Extension" }
-                a { href: "https://discord.gg/XgGxMSkvUM", "👋 Community Discord" }
-            }
-        }
-    }
-}
+// #[component]
+// pub fn Hero() -> Element {
+//     rsx! {
+//         div {
+//             id: "hero",
+//             img { src: HEADER_SVG, id: "header" }
+//             div { id: "links",
+//                 a { href: "https://dioxuslabs.com/learn/0.7/", "📚 Learn Dioxus" }
+//                 a { href: "https://dioxuslabs.com/awesome", "🚀 Awesome Dioxus" }
+//                 a { href: "https://github.com/dioxus-community/", "📡 Community Libraries" }
+//                 a { href: "https://github.com/DioxusLabs/sdk", "⚙️ Dioxus Development Kit" }
+//                 a { href: "https://marketplace.visualstudio.com/items?itemName=DioxusLabs.dioxus", "💫 VSCode Extension" }
+//                 a { href: "https://discord.gg/XgGxMSkvUM", "👋 Community Discord" }
+//             }
+//         }
+//     }
+// }
 
-/// Home page
-#[component]
-fn Home() -> Element {
-    rsx! {
-        Hero {}
-        Echo {}
-    }
-}
+// /// Home page
+// #[component]
+// fn Home() -> Element {
+//     rsx! {
+//         Hero {}
+//         Echo {}
+//     }
+// }
 
 /// Blog page
 #[component]
