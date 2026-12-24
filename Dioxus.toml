@@ -3,7 +3,7 @@
 [web.app]
 
 # HTML title tag content
-title = "swan"
+title = "SWAN - Smart Workspace Assistant and Navigator"
 
 # include `assets` in web platform
 [web.resource]
