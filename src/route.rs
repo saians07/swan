@@ -1,8 +1,8 @@
 use dioxus::prelude::*;
 
 use crate::app::{
-    commons::{index::Index, navbar::Navbar},
-    domains::{portfolio::Portfolio, user_detail::UserDetail},
+    commons::{index::Index, navigations::navbar::Navbar},
+    domains::{assistant::Assistant, portfolio::Portfolio, user_detail::UserDetail},
 };
 
 #[derive(Debug, Clone, Routable, PartialEq)]
@@ -17,5 +17,8 @@ pub enum Route {
     UserDetail { id: i32 },
 
     #[route("/portfolio")]
-    Portfolio
+    Portfolio {},
+
+    #[route("/assistant")]
+    Assistant {}
 }
