@@ -1,22 +1,122 @@
 use dioxus::prelude::*;
 
-use crate::route::Route;
+use crate::{
+    app::{icon::Icon, theme::ThemeTogler},
+    assets::{ICON_CHEVRON, ICON_PANEL, LOGO, LOGO_DARK, LOGO_HORIZONTAL, LOGO_HORIZONTAL_DARK},
+    route::Route,
+};
 
 #[component]
 pub(crate) fn Navbar() -> Element {
+    let mut collapsed = use_signal(|| false);
+    let route = use_route::<Route>();
     rsx! {
         div {
-            id: "nav_side_bar",
-            Link {
-                to: Route::Index {  },
-                "Home"
+            class: "flex min-h-screen bg-feather font-sans text-ink",
+            aside {
+                class: if collapsed() { "sticky top-0 flex h-screen w-16 shrink-0 flex-col bg-feather-shade text-ink transition-[width] duration-200" }
+                    else { "sticky top-0 flex h-screen w-[308px] shrink-0 flex-col bg-feather-shade text-ink transition-[width] duration-200" },
+                div {
+                    class: if collapsed() { "flex h-[71px] shrink-0 items-center justify-center" }
+                        else { "flex h-[71px] shrink-0 items-center justify-between pr-3.5 pl-5" },
+                    if collapsed() {
+                        Link { to: Route::Index {}, class: "flex size-12 items-center justify-center",
+                            img { class: "size-12 object-contain dark:hidden", src: LOGO, alt: "SWAN" }
+                            img { class: "hidden size-12 object-contain dark:block", src: LOGO_DARK, alt: "SWAN" }
+                        }
+                    } else {
+                        Link { to: Route::Index {}, class: "flex h-16 items-center",
+                            img { class: "h-16 w-auto object-contain dark:hidden", src: LOGO_HORIZONTAL, alt: "SWAN" }
+                            img { class: "hidden h-16 w-auto object-contain dark:block", src: LOGO_HORIZONTAL_DARK, alt: "SWAN" }
+                        }
+                    }
+                }
+                div {
+                    class: if collapsed() { "flex shrink-0 flex-col items-center px-2" } else { "flex shrink-0 items-center px-2" },
+                    ThemeTogler { collapsed: collapsed() }
+                    button {
+                        class: "flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-lg hover:bg-ink/10",
+                        r#type: "button",
+                        aria_label: if collapsed() { "Buka sidebar" } else { "Ciutkan sidebar" },
+                        aria_expanded: if collapsed() { "false" } else { "true" },
+                        onclick: move |_| collapsed.toggle(),
+                        Icon { path: ICON_PANEL, class: "size-5 shrink-0" }
+                    }
+                }
+                nav {
+                    class: "flex flex-1 flex-col gap-2.5 overflow-y-auto p-1",
+                    aria_label: "Main Navigation",
+                }
             }
-            Link {
-                to: Route::UserDetail { id: 1 },
-                "User Information"
+
+            div {
+                class: "min-w-0 flex-1",
+                Outlet::<Route> {}
             }
         }
+        // TODO: Add implementation for user login, logut, user detail, and administration
+    }
+}
 
-        Outlet::<Route> {}
+#[component]
+fn NavGroup(
+    icon: &'static str,
+    label: &'static str,
+    active: bool,
+    mut collapsed: Signal<bool>,
+    children: Element,
+) -> Element {
+    let mut open = use_signal(|| active);
+
+    // Buka otomatis saat user masuk ke salah satu child.
+    use_effect(use_reactive((&active,), move |(active,)| {
+        if active {
+            open.set(true);
+        }
+    }));
+
+    let expanded = open() && !collapsed();
+
+    rsx! {
+        div { class: "flex shrink-0 flex-col gap-1",
+            button {
+                class: if active { "flex h-[53px] w-full shrink-0 cursor-pointer items-center gap-2 rounded-lg bg-white/10 px-[13px] text-lg font-bold" } else { "flex h-[53px] w-full shrink-0 cursor-pointer items-center gap-2 rounded-lg px-[13px] text-lg font-medium hover:bg-white/10" },
+                r#type: "button",
+                title: if collapsed() { label } else { "" },
+                aria_expanded: if expanded { "true" } else { "false" },
+                onclick: move |_| {
+                    if collapsed() {
+                        // Sidebar sedang ciut: lebarkan dulu, lalu buka grup.
+                        collapsed.set(false);
+                        open.set(true);
+                    } else {
+                        open.toggle();
+                    }
+                },
+                Icon { path: icon, class: "size-[26px] shrink-0" }
+                span { class: if collapsed() { "sr-only" } else { "flex-1 truncate text-left" }, "{label}" }
+                if !collapsed() {
+                    Icon {
+                        path: ICON_CHEVRON,
+                        class: if expanded { "size-4 shrink-0 rotate-90 transition-transform" } else { "size-4 shrink-0 transition-transform" },
+                    }
+                }
+            }
+
+            if expanded {
+                div { class: "flex flex-col gap-1 pl-[34px]", {children} }
+            }
+        }
+    }
+}
+
+#[component]
+fn NavSubItem(label: &'static str, to: Route, active: bool) -> Element {
+    rsx! {
+        Link {
+            to,
+            class: if active { "flex h-10 items-center rounded-lg bg-brand px-3 font-bold" } else { "flex h-10 items-center rounded-lg px-3 font-medium hover:bg-white/10" },
+            span { class: "truncate", "{label}" }
+        }
     }
 }
