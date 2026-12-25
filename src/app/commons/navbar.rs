@@ -1,8 +1,9 @@
 use dioxus::prelude::*;
+use dioxus_icons::lucide::{ChartPie, PanelLeftClose, PanelLeftOpen, Settings, TrendingUp, Wallet};
 
-use super::{icon::Icon, theme::ThemeTogler};
+use super::theme::ThemeTogler;
 use crate::{
-    assets::{ICON_CHEVRON, ICON_PANEL, LOGO, LOGO_DARK, LOGO_HORIZONTAL, LOGO_HORIZONTAL_DARK},
+    assets::{LOGO, LOGO_DARK, LOGO_HORIZONTAL, LOGO_HORIZONTAL_DARK},
     route::Route,
 };
 
@@ -33,24 +34,60 @@ pub(crate) fn Navbar() -> Element {
                 }
                 div {
                     class: if collapsed() { "flex shrink-0 flex-col items-center px-2" } else { "flex shrink-0 items-center px-2" },
-                    ThemeTogler { collapsed: collapsed() }
-                    button {
-                        class: "flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-lg hover:bg-ink/10",
-                        r#type: "button",
-                        aria_label: if collapsed() { "Buka sidebar" } else { "Ciutkan sidebar" },
-                        aria_expanded: if collapsed() { "false" } else { "true" },
-                        onclick: move |_| collapsed.toggle(),
-                        Icon { path: ICON_PANEL, class: "size-5 shrink-0" }
+                    if collapsed() {
+                        button {
+                            class: "flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-lg hover:bg-ink/10",
+                            r#type: "button",
+                            aria_label: if collapsed() { "Buka sidebar" } else { "Ciutkan sidebar" },
+                            aria_expanded: if collapsed() { "false" } else { "true" },
+                            onclick: move |_| collapsed.toggle(),
+                            PanelLeftOpen {}
+                        }
+                        ThemeTogler { collapsed: collapsed() }
+                    } else {
+                        ThemeTogler { collapsed: collapsed() }
+                        button {
+                            class: "flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-lg hover:bg-ink/10",
+                            r#type: "button",
+                            aria_label: if collapsed() { "Buka sidebar" } else { "Ciutkan sidebar" },
+                            aria_expanded: if collapsed() { "false" } else { "true" },
+                            onclick: move |_| collapsed.toggle(),
+                            PanelLeftClose {}
+                        }
                     }
                 }
                 nav {
-                    class: "flex flex-1 flex-col gap-2.5 overflow-y-auto p-1",
+                    class: "flex flex-1 flex-col gap-2.5 overflow-y-auto px-2 py-1",
                     aria_label: "Main Navigation",
                     NavItem {
-                        icon: ICON_CHEVRON,
+                        icon: rsx! { ChartPie {  } },
                         label: "Portfolio",
-                        to: Route::UserDetail { id: 1 },
-                        active: matches!(route, Route::UserDetail { .. }),
+                        to: Route::Portfolio { },
+                        active: matches!(route, Route::Portfolio { .. }),
+                        collapsed: collapsed()
+                    }
+                    NavItem {
+                        icon: rsx! { TrendingUp {  } },
+                        label: "Trading",
+                        // TODO: point to its own route once the page exists
+                        to: Route::Portfolio { },
+                        active: false,
+                        collapsed: collapsed()
+                    }
+                    NavItem {
+                        icon: rsx! { Wallet {  } },
+                        label: "Keuangan",
+                        // TODO: point to its own route once the page exists
+                        to: Route::Portfolio { },
+                        active: false,
+                        collapsed: collapsed()
+                    }
+                    NavItem {
+                        icon: rsx! { Settings {  } },
+                        label: "Pengaturan",
+                        // TODO: point to its own route once the page exists
+                        to: Route::Portfolio { },
+                        active: false,
                         collapsed: collapsed()
                     }
                 }
@@ -67,7 +104,7 @@ pub(crate) fn Navbar() -> Element {
 
 #[component]
 fn NavGroup(
-    icon: &'static str,
+    icon: Element,
     label: &'static str,
     active: bool,
     mut collapsed: Signal<bool>,
@@ -75,7 +112,6 @@ fn NavGroup(
 ) -> Element {
     let mut open = use_signal(|| active);
 
-    // Buka otomatis saat user masuk ke salah satu child.
     use_effect(use_reactive((&active,), move |(active,)| {
         if active {
             open.set(true);
@@ -87,7 +123,7 @@ fn NavGroup(
     rsx! {
         div { class: "flex shrink-0 flex-col gap-1",
             button {
-                class: if active { "flex h-[53px] w-full shrink-0 cursor-pointer items-center gap-2 rounded-lg bg-white/10 px-[13px] text-lg font-bold" } else { "flex h-[53px] w-full shrink-0 cursor-pointer items-center gap-2 rounded-lg px-[13px] text-lg font-medium hover:bg-white/10" },
+                class: if active { "flex h-12 w-full shrink-0 cursor-pointer items-center gap-2 rounded-lg bg-ink/10 px-3 text-lg font-bold" } else { "flex h-12 w-full shrink-0 cursor-pointer items-center gap-2 rounded-lg px-3 text-lg font-medium hover:bg-ink/10" },
                 r#type: "button",
                 title: if collapsed() { label } else { "" },
                 aria_expanded: if expanded { "true" } else { "false" },
@@ -100,18 +136,15 @@ fn NavGroup(
                         open.toggle();
                     }
                 },
-                Icon { path: icon, class: "size-[26px] shrink-0" }
+                {icon}
                 span { class: if collapsed() { "sr-only" } else { "flex-1 truncate text-left" }, "{label}" }
                 if !collapsed() {
-                    Icon {
-                        path: ICON_CHEVRON,
-                        class: if expanded { "size-4 shrink-0 rotate-90 transition-transform" } else { "size-4 shrink-0 transition-transform" },
-                    }
+                    ChartPie {size: 4, rotate: 90}
                 }
             }
 
             if expanded {
-                div { class: "flex flex-col gap-1 pl-[34px]", {children} }
+                div { class: "flex flex-col gap-1 pl-8", {children} }
             }
         }
     }
@@ -122,7 +155,7 @@ fn NavSubItem(label: &'static str, to: Route, active: bool) -> Element {
     rsx! {
         Link {
             to,
-            class: if active { "flex h-10 items-center rounded-lg bg-brand px-3 font-bold" } else { "flex h-10 items-center rounded-lg px-3 font-medium hover:bg-white/10" },
+            class: if active { "flex h-12 items-center rounded-lg bg-ink text-on-ink px-3 font-bold" } else { "flex h-12 items-center rounded-lg px-3 font-medium hover:bg-ink/10" },
             span { class: "truncate", "{label}" }
         }
     }
@@ -130,7 +163,7 @@ fn NavSubItem(label: &'static str, to: Route, active: bool) -> Element {
 
 #[component]
 fn NavItem(
-    icon: &'static str,
+    icon: Element,
     label: &'static str,
     to: Route,
     active: bool,
@@ -139,9 +172,9 @@ fn NavItem(
     rsx! {
         Link {
             to,
-            class: if active { "flex h-[53px] shrink-0 items-center gap-2 rounded-lg bg-brand px-[13px] text-lg font-bold" } else { "flex h-[53px] shrink-0 items-center gap-2 rounded-lg px-[13px] text-lg font-medium hover:bg-white/10" },
+            class: if active { "flex h-12 shrink-0 items-center gap-2 rounded-lg bg-ink text-on-ink px-3 text-lg font-bold" } else { "flex h-12 shrink-0 items-center gap-2 rounded-lg px-3 text-lg font-medium hover:bg-ink/10" },
             title: if collapsed { label } else { "" },
-            Icon { path: icon, class: "size-[26px] shrink-0" }
+            {icon}
             span { class: if collapsed { "sr-only" } else { "truncate" }, "{label}" }
         }
     }
