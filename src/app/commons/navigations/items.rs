@@ -1,4 +1,5 @@
 use dioxus::prelude::*;
+use dioxus_i18n::tid;
 use dioxus_icons::lucide::{Bot, ChartPie, Settings, TrendingUp, Wallet};
 
 use crate::route::Route;
@@ -8,24 +9,24 @@ pub(crate) fn NavItems(route: Route, collapsed: Signal<bool>) -> Element {
     rsx! {
         nav {
             class: "flex flex-1 flex-col gap-2.5 overflow-y-auto px-2 py-1",
-            aria_label: "Main Navigation",
+            aria_label: tid!("nav-main"),
             NavItem {
                 icon: rsx! { Bot {  } },
-                label: "Assistant",
+                label: tid!("nav-assistant"),
                 to: Route::Assistant {  },
                 active: matches!(route, Route::Assistant { .. }),
                 collapsed: collapsed()
             }
             NavItem {
                 icon: rsx! { ChartPie {  } },
-                label: "Portfolio",
+                label: tid!("nav-portfolio"),
                 to: Route::Portfolio { },
                 active: matches!(route, Route::Portfolio { .. }),
                 collapsed: collapsed()
             } // portfolio
             NavItem {
                 icon: rsx! { TrendingUp {  } },
-                label: "Trading",
+                label: tid!("nav-trading"),
                 // TODO: point to its own route once the page exists
                 to: Route::Portfolio { },
                 active: false,
@@ -33,7 +34,7 @@ pub(crate) fn NavItems(route: Route, collapsed: Signal<bool>) -> Element {
             }
             NavItem {
                 icon: rsx! { Wallet {  } },
-                label: "Keuangan",
+                label: tid!("nav-finance"),
                 // TODO: point to its own route once the page exists
                 to: Route::Portfolio { },
                 active: false,
@@ -41,7 +42,7 @@ pub(crate) fn NavItems(route: Route, collapsed: Signal<bool>) -> Element {
             }
             NavItem {
                 icon: rsx! { Settings {  } },
-                label: "Pengaturan",
+                label: tid!("nav-settings"),
                 // TODO: point to its own route once the page exists
                 to: Route::Portfolio { },
                 active: false,
@@ -54,7 +55,7 @@ pub(crate) fn NavItems(route: Route, collapsed: Signal<bool>) -> Element {
 #[component]
 fn NavGroup(
     icon: Element,
-    label: &'static str,
+    #[props(into)] label: String,
     active: bool,
     mut collapsed: Signal<bool>,
     children: Element,
@@ -74,7 +75,7 @@ fn NavGroup(
             button {
                 class: if active { "flex h-12 w-full shrink-0 cursor-pointer items-center gap-2 rounded-lg bg-ink/10 px-3 text-lg font-bold" } else { "flex h-12 w-full shrink-0 cursor-pointer items-center gap-2 rounded-lg px-3 text-lg font-medium hover:bg-ink/10" },
                 r#type: "button",
-                title: if collapsed() { label } else { "" },
+                title: if collapsed() { label.clone() } else { String::new() },
                 aria_expanded: if expanded { "true" } else { "false" },
                 onclick: move |_| {
                     if collapsed() {
@@ -100,7 +101,7 @@ fn NavGroup(
 }
 
 #[component]
-fn NavSubItem(label: &'static str, to: Route, active: bool) -> Element {
+fn NavSubItem(#[props(into)] label: String, to: Route, active: bool) -> Element {
     rsx! {
         Link {
             to,
@@ -113,7 +114,7 @@ fn NavSubItem(label: &'static str, to: Route, active: bool) -> Element {
 #[component]
 fn NavItem(
     icon: Element,
-    label: &'static str,
+    #[props(into)] label: String,
     to: Route,
     active: bool,
     collapsed: bool,
@@ -122,7 +123,7 @@ fn NavItem(
         Link {
             to,
             class: if active { "flex h-12 shrink-0 items-center gap-2 rounded-lg bg-ink text-on-ink px-3 text-lg font-bold" } else { "flex h-12 shrink-0 items-center gap-2 rounded-lg px-3 text-lg font-medium hover:bg-ink/10" },
-            title: if collapsed { label } else { "" },
+            title: if collapsed { label.clone() } else { String::new() },
             {icon}
             span { class: if collapsed { "sr-only" } else { "truncate" }, "{label}" }
         }

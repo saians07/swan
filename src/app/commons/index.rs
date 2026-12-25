@@ -1,4 +1,5 @@
 use dioxus::prelude::*;
+use dioxus_i18n::tid;
 
 use super::server_status::ServerStatus;
 
@@ -14,7 +15,7 @@ pub(crate) fn Index() -> Element {
 pub(crate) fn Body() -> Element {
     rsx! {
         div {
-            "This is the body"
+            {tid!("index-body")}
         }
     }
 }

@@ -1,4 +1,5 @@
 use dioxus::prelude::*;
+use dioxus_i18n::tid;
 
 use crate::{
     app::commons::navigations::page::Page,
@@ -12,7 +13,7 @@ pub(crate) fn Portfolio() -> Element {
 
     rsx! {
         Page {
-            title: "Portfolio",
+            title: tid!("nav-portfolio"),
             garuda: garuda(),
             currency,
         }

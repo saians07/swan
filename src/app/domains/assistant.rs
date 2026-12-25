@@ -1,4 +1,5 @@
 use dioxus::prelude::*;
+use dioxus_i18n::tid;
 
 use crate::app::commons::navigations::page::Page;
 
@@ -6,10 +7,10 @@ use crate::app::commons::navigations::page::Page;
 pub(crate) fn Assistant() -> Element {
     rsx! {
         Page {
-            title: "Assistant",
+            title: tid!("nav-assistant"),
             garuda: None,
             currency: None,
-            children: rsx! {"Hello, I am AI"}
+            children: rsx! { {tid!("assistant-greeting")} }
         }
     }
 }

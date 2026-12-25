@@ -1,7 +1,8 @@
 use dioxus::prelude::*;
+use dioxus_i18n::tid;
 use dioxus_icons::lucide::{PanelLeftClose, PanelLeftOpen};
 
-use super::super::theme::ThemeTogler;
+use super::super::{language::LanguageToggle, theme::ThemeTogler};
 use crate::{
     app::commons::navigations::items::NavItems,
     assets::{LOGO, LOGO_DARK, LOGO_HORIZONTAL, LOGO_HORIZONTAL_DARK},
@@ -39,18 +40,20 @@ pub(crate) fn Navbar() -> Element {
                         button {
                             class: "flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-lg hover:bg-ink/10",
                             r#type: "button",
-                            aria_label: if collapsed() { "Buka sidebar" } else { "Ciutkan sidebar" },
+                            aria_label: if collapsed() { tid!("sidebar-open") } else { tid!("sidebar-collapse") },
                             aria_expanded: if collapsed() { "false" } else { "true" },
                             onclick: move |_| collapsed.toggle(),
                             PanelLeftOpen {}
                         }
                         ThemeTogler { collapsed: collapsed() }
+                        LanguageToggle { collapsed: collapsed() }
                     } else {
                         ThemeTogler { collapsed: collapsed() }
+                        LanguageToggle { collapsed: collapsed() }
                         button {
                             class: "flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-lg hover:bg-ink/10",
                             r#type: "button",
-                            aria_label: if collapsed() { "Buka sidebar" } else { "Ciutkan sidebar" },
+                            aria_label: if collapsed() { tid!("sidebar-open") } else { tid!("sidebar-collapse") },
                             aria_expanded: if collapsed() { "false" } else { "true" },
                             onclick: move |_| collapsed.toggle(),
                             PanelLeftClose {}
