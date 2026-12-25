@@ -13,6 +13,7 @@ pub fn ServerStatus() -> Element {
             input {
                 class: "rounded-lg border border-line-strong px-4 placeholder:text-ink-muted",
                 placeholder: "Type here to check server ...",
+                // TODO: register bounce system here
                 oninput: move |event| async move {
                     let data = check_health(event.value()).await.unwrap();
                     response.set(data);

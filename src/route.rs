@@ -1,6 +1,6 @@
 use dioxus::prelude::*;
 
-use crate::app::{index::Index, navbar::Navbar, user_detail::UserDetail};
+use crate::app::commons::{index::Index, navbar::Navbar, user_detail::UserDetail};
 
 #[derive(Debug, Clone, Routable, PartialEq)]
 #[rustfmt::skip]

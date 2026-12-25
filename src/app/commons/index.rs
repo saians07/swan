@@ -1,6 +1,6 @@
 use dioxus::prelude::*;
 
-use crate::app::server_status::ServerStatus;
+use super::server_status::ServerStatus;
 
 #[component]
 pub(crate) fn Index() -> Element {

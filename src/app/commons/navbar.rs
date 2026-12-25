@@ -1,7 +1,7 @@
 use dioxus::prelude::*;
 
+use super::{icon::Icon, theme::ThemeTogler};
 use crate::{
-    app::{icon::Icon, theme::ThemeTogler},
     assets::{ICON_CHEVRON, ICON_PANEL, LOGO, LOGO_DARK, LOGO_HORIZONTAL, LOGO_HORIZONTAL_DARK},
     route::Route,
 };
@@ -46,6 +46,13 @@ pub(crate) fn Navbar() -> Element {
                 nav {
                     class: "flex flex-1 flex-col gap-2.5 overflow-y-auto p-1",
                     aria_label: "Main Navigation",
+                    NavItem {
+                        icon: ICON_CHEVRON,
+                        label: "Portfolio",
+                        to: Route::UserDetail { id: 1 },
+                        active: matches!(route, Route::UserDetail { .. }),
+                        collapsed: collapsed()
+                    }
                 }
             }
 
@@ -117,6 +124,25 @@ fn NavSubItem(label: &'static str, to: Route, active: bool) -> Element {
             to,
             class: if active { "flex h-10 items-center rounded-lg bg-brand px-3 font-bold" } else { "flex h-10 items-center rounded-lg px-3 font-medium hover:bg-white/10" },
             span { class: "truncate", "{label}" }
+        }
+    }
+}
+
+#[component]
+fn NavItem(
+    icon: &'static str,
+    label: &'static str,
+    to: Route,
+    active: bool,
+    collapsed: bool,
+) -> Element {
+    rsx! {
+        Link {
+            to,
+            class: if active { "flex h-[53px] shrink-0 items-center gap-2 rounded-lg bg-brand px-[13px] text-lg font-bold" } else { "flex h-[53px] shrink-0 items-center gap-2 rounded-lg px-[13px] text-lg font-medium hover:bg-white/10" },
+            title: if collapsed { label } else { "" },
+            Icon { path: icon, class: "size-[26px] shrink-0" }
+            span { class: if collapsed { "sr-only" } else { "truncate" }, "{label}" }
         }
     }
 }

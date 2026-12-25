@@ -20,19 +20,10 @@
     --default-mono-font-family: var(--font-mono);
     --color-feather: #ffffff;
     --color-feather-shade: #f1f4fb;
-    --color-line: #d9dfee;
     --color-line-strong: #76809f;
     --color-ink: #12205e;
-    --color-on-ink: #ffffff;
     --color-ink-muted: #505a7c;
-    --color-beak: #ff8a1f;
-    --color-on-beak: #12205e;
     --color-water: #0b63a8;
-    --color-water-light: #dcf0fb;
-    --color-ebb: #a3214a;
-    --color-ebb-light: #fbe4ea;
-    --color-wing-blue: #1c8fe3;
-    --color-wing-teal: #19bfd3;
   }
 }
 @layer base {
@@ -231,9 +222,6 @@
   .hidden {
     display: none;
   }
-  .table {
-    display: table;
-  }
   .size-4 {
     width: calc(var(--spacing) * 4);
     height: calc(var(--spacing) * 4);
@@ -289,14 +277,8 @@
   .flex-1 {
     flex: 1;
   }
-  .flex-shrink {
-    flex-shrink: 1;
-  }
   .shrink-0 {
     flex-shrink: 0;
-  }
-  .border-collapse {
-    border-collapse: collapse;
   }
   .rotate-90 {
     rotate: 90deg;
@@ -306,9 +288,6 @@
   }
   .cursor-pointer {
     cursor: pointer;
-  }
-  .resize {
-    resize: both;
   }
   .flex-col {
     flex-direction: column;
@@ -355,9 +334,6 @@
   .bg-feather-shade {
     background-color: var(--color-feather-shade);
   }
-  .bg-white {
-    background-color: var(--color-white);
-  }
   .bg-white\/10 {
     background-color: color-mix(in srgb, #fff 10%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -384,9 +360,6 @@
   }
   .px-\[13px\] {
     padding-inline: 13px;
-  }
-  .pr-3 {
-    padding-right: calc(var(--spacing) * 3);
   }
   .pr-3\.5 {
     padding-right: calc(var(--spacing) * 3.5);
@@ -424,13 +397,6 @@
   .tabular-nums {
     --tw-numeric-spacing: tabular-nums;
     font-variant-numeric: var(--tw-ordinal,) var(--tw-slashed-zero,) var(--tw-numeric-figure,) var(--tw-numeric-spacing,) var(--tw-numeric-fraction,);
-  }
-  .underline {
-    text-decoration-line: underline;
-  }
-  .outline {
-    outline-style: var(--tw-outline-style);
-    outline-width: 1px;
   }
   .transition-\[width\] {
     transition-property: width;
@@ -555,11 +521,6 @@
   syntax: "*";
   inherits: false;
 }
-@property --tw-outline-style {
-  syntax: "*";
-  inherits: false;
-  initial-value: solid;
-}
 @property --tw-duration {
   syntax: "*";
   inherits: false;
@@ -579,7 +540,6 @@
       --tw-numeric-figure: initial;
       --tw-numeric-spacing: initial;
       --tw-numeric-fraction: initial;
-      --tw-outline-style: solid;
       --tw-duration: initial;
     }
   }

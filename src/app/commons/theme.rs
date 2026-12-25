@@ -1,6 +1,7 @@
 use dioxus::prelude::*;
 
-use crate::{app::icon::Icon, assets::ICON_THEME};
+use super::icon::Icon;
+use crate::assets::ICON_THEME;
 
 #[component]
 pub(crate) fn ThemeTogler(collapsed: bool) -> Element {
