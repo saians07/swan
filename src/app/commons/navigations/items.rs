@@ -1,5 +1,5 @@
 use dioxus::prelude::*;
-use dioxus_icons::lucide::{ChartPie, Settings, TrendingUp, Wallet};
+use dioxus_icons::lucide::{Bot, ChartPie, Settings, TrendingUp, Wallet};
 
 use crate::route::Route;
 
@@ -10,12 +10,19 @@ pub(crate) fn NavItems(route: Route, collapsed: Signal<bool>) -> Element {
             class: "flex flex-1 flex-col gap-2.5 overflow-y-auto px-2 py-1",
             aria_label: "Main Navigation",
             NavItem {
+                icon: rsx! { Bot {  } },
+                label: "Assistant",
+                to: Route::Assistant {  },
+                active: matches!(route, Route::Assistant { .. }),
+                collapsed: collapsed()
+            }
+            NavItem {
                 icon: rsx! { ChartPie {  } },
                 label: "Portfolio",
                 to: Route::Portfolio { },
                 active: matches!(route, Route::Portfolio { .. }),
                 collapsed: collapsed()
-            }
+            } // portfolio
             NavItem {
                 icon: rsx! { TrendingUp {  } },
                 label: "Trading",
