@@ -3,6 +3,7 @@
 
 /* Color tokens from .llm/Design Guideline.md. These are the light theme values. */
 @theme {
+    --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
     --color-feather: #ffffff;
     --color-feather-shade: #f1f4fb;
     --color-line: #d9dfee;
@@ -18,6 +19,16 @@
     --color-ebb-light: #fbe4ea;
     --color-wing-blue: #1c8fe3;
     --color-wing-teal: #19bfd3;
+
+    /* Blinking lamp: the glow set on the element disappears while dimmed. */
+    --animate-lamp: lamp 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+    @keyframes lamp {
+        50% {
+            opacity: 0.5;
+            box-shadow: 0 0 0 0 transparent;
+        }
+    }
 }
 
 /* Dark theme: same token names, overridden values. */
@@ -41,6 +52,10 @@
 }
 
 @layer base {
+    body {
+        font-variant-numeric: tabular-nums;
+    }
+
     :focus-visible {
         outline: 2px solid var(--color-ink);
         outline-offset: 2px;

@@ -2,7 +2,7 @@
 body {
     background-color: var(--color-feather);
     color: var(--color-ink);
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: var(--font-sans);
     margin: 0px;
 }
 
